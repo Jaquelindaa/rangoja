@@ -1,4 +1,4 @@
-package br.udesc.ceavi.ppr.projeto.legado;
+package br.udesc.ceavi.ppr.projeto;
 
 public class Main {
     public static void main (String[] args){
