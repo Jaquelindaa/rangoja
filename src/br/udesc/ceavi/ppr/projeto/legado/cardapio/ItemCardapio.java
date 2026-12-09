@@ -10,7 +10,7 @@ public record ItemCardapio(long id, String nome, String descricao,
         if(preco == null || preco.signum() <= 0) throw new IllegalArgumentException("Preço deve ser > 0");
         if(categoria == null) throw new IllegalArgumentException("Categoria obrigatiria");
         if(minutosPreparo < 0) throw new IllegalArgumentException("Tempo de preparo inválido");
-        preco = preco.setScale(2, RoundingMode.Helf_up);
+        preco = preco.setScale(2, RoundingMode.HALF_UP);
     }
 
 }
