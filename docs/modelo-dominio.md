@@ -5,10 +5,12 @@ Esboço das classes centrais do domínio, antes da aplicação dos padrões de p
 ```mermaid
 classDiagram
     class Restaurante {
+        -long id
         -String nome
         -String endereco
         -List~ItemCardapio~ cardapio
         +adicionarItem(ItemCardapio)
+        +getCardapio() List~ItemCardapio~
     }
  
     class ItemCardapio {
