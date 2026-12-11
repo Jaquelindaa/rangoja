@@ -18,10 +18,10 @@ classDiagram
         -String descricao
         -BigDecimal preco
         -CategoriaItem categoria
-        -int tempoPreparoMinutos
+        -int minutosPreparo
     }
  
-    class CategoriaItem {
+    class Categoria {
         <<enumeration>>
         LANCHE
         PRATO
