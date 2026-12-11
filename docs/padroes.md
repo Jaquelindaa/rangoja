@@ -19,16 +19,17 @@ classDiagram
         -String nome
         -String descricao
         -BigDecimal preco
-        -CategoriaItem categoria
-        -int tempoPreparoMinutos
+        -Categoria categoria
+        -int minutosPreparo
     }
  
     class CategoriaItem {
         <<enumeration>>
         LANCHE
-        PRATO
+        PIZZA
+        DOCE
         BEBIDA
-        SOBREMESA
+        PRATO_FEITO
     }
  
     class Cliente {
