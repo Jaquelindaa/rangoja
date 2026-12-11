@@ -12,35 +12,36 @@ classDiagram
         +adicionarItem(ItemCardapio)
         +getCardapio() List~ItemCardapio~
     }
- 
+
     class ItemCardapio {
         -String nome
         -String descricao
         -BigDecimal preco
-        -CategoriaItem categoria
+        -Categoria categoria
         -int minutosPreparo
     }
- 
+
     class Categoria {
         <<enumeration>>
         LANCHE
-        PRATO
+        PIZZA
+        DOCE
         BEBIDA
-        SOBREMESA
+        PRATO_FEITO
     }
- 
+
     class Cliente {
         -String nome
         -String telefone
         -String endereco
     }
- 
+
     class Entregador {
         -String nome
         -String telefone
         -long codigoRastreamento
     }
- 
+
     class Pedido {
         -String id
         -Cliente cliente
@@ -50,30 +51,32 @@ classDiagram
         +adicionarItem(ItemCardapio, int)
         +calcularSubtotal() BigDecimal
     }
- 
+
     class ItemPedido {
         -ItemCardapio item
         -int quantidade
         -BigDecimal precoUnitario
         +calcularSubtotal() BigDecimal
     }
- 
-     class RestauranteRepository {
+
+    class RestauranteRepository {
         -Map~Long, Restaurante~ restaurantes
         +salvar(Restaurante)
         +buscarPorId(long) Optional~Restaurante~
         +listar() List~Restaurante~
     }
+
     Restaurante "1" --> "*" ItemCardapio : oferece
     ItemCardapio --> Categoria
+    RestauranteRepository "1" o-- "*" Restaurante
     Pedido "*" --> "1" Restaurante : atendido por
     Pedido "1" *-- "1..*" ItemPedido : contém
     ItemPedido "*" --> "1" ItemCardapio : refere-se a
-    RestauranteRepository "1" o-- "*" Restaurante
-    
-    %% Entregas futuras (E2/E3), ainda sem código:
-    %% Pedido "*" --> "1" Cliente : feito por
-    %% Pedido "*" --> "0..1" Entregador : entregue por
+    Pedido "*" --> "1" Cliente : feito por
+    Pedido "*" --> "0..1" Entregador : entregue por
+
+    note for Cliente "Previsto para E2/E3"
+    note for Entregador "Previsto para E2/E3 (GeoTrack)"
 ```
 
 ## Decisões de modelagem
@@ -85,7 +88,11 @@ classDiagram
 - **Um pedido pertence a um único restaurante**, como nos aplicativos reais: cada
   restaurante prepara e despacha o seu pedido.
 - **Entregador é 0..1**: pedidos de balcão não têm entrega (RF04).
-- **CategoriaItem é um enum** para impedir categorias inconsistentes ("Lanche", "lanche", "LANCHES").
+- **Categoria é um enum** para impedir categorias inconsistentes ("Lanche", "lanche", "LANCHES").
+- **RestauranteRepository** isola o armazenamento em memória (RF01): quem usa só enxerga
+  `salvar`, `buscarPorId` e `listar`.
+- **`adicionarItem(ItemCardapio)`** recebe o item já montado, o que facilita o Builder da E2
+  (RF06), que monta o item e apenas o entrega ao restaurante.
 - **Valores monetários em BigDecimal** (ver [README](../README.md)).
 - **`codigoRastreamento` (long)** no Entregador antecipa a integração com o GeoTrack (E2),
   que identifica entregadores por código numérico.
