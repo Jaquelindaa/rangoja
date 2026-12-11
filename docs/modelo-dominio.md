@@ -58,13 +58,22 @@ classDiagram
         +calcularSubtotal() BigDecimal
     }
  
+     class RestauranteRepository {
+        -Map~Long, Restaurante~ restaurantes
+        +salvar(Restaurante)
+        +buscarPorId(long) Optional~Restaurante~
+        +listar() List~Restaurante~
+    }
     Restaurante "1" --> "*" ItemCardapio : oferece
-    ItemCardapio --> CategoriaItem
-    Pedido "*" --> "1" Cliente : feito por
+    ItemCardapio --> Categoria
     Pedido "*" --> "1" Restaurante : atendido por
     Pedido "1" *-- "1..*" ItemPedido : contém
     ItemPedido "*" --> "1" ItemCardapio : refere-se a
-    Pedido "*" --> "0..1" Entregador : entregue por
+    RestauranteRepository "1" o-- "*" Restaurante
+    
+    %% Entregas futuras (E2/E3), ainda sem código:
+    %% Pedido "*" --> "1" Cliente : feito por
+    %% Pedido "*" --> "0..1" Entregador : entregue por
 ```
 
 ## Decisões de modelagem
