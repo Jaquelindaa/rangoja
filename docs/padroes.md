@@ -18,7 +18,7 @@ traz o diagrama das suas classes participantes.
  
 | Classe | Papel no padrão               | Caminho |
 |---|-------------------------------|---|
-| `ProvedorPagamentoFactory` | Abstract Factory (interface)  | `src/br/udesc/ceavi/ppr/projeto/pagamento/ProvedorPagamentoFactory.java` |
+|  |   |  |
  
 ### Diagrama
  

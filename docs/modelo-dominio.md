@@ -10,6 +10,8 @@ classDiagram
         -String endereco
         -List~ItemCardapio~ cardapio
         +getCardapio() List~ItemCardapio~
+        +adicionarItem(ItemCardapio)
+        
     }
 
     class ItemCardapio {
