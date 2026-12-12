@@ -10,6 +10,8 @@ classDiagram
         -String endereco
         -List~ItemCardapio~ cardapio
         +getCardapio() List~ItemCardapio~
+        +adicionarItem(ItemCardapio)
+        
     }
 
     class ItemCardapio {
@@ -47,6 +49,7 @@ classDiagram
         -Restaurante restaurante
         -List~ItemPedido~ itens
         -Entregador entregador
+        +getId() String
         +adicionarItem(ItemCardapio, int)
         +calcularSubtotal() BigDecimal
     }
