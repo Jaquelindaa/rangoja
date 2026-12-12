@@ -41,7 +41,7 @@ java -cp out br.udesc.ceavi.ppr.projeto.Main
 | RF02 | Criação de pedidos com um ou mais itens e cálculo do subtotal | E1 | I |
 | RF03 | Configurações globais e geração de identificadores únicos de pedido | E1 | I |
 | RF04 | Criação de pedidos conforme o canal de venda (aplicativo, balcão, telefone) | E1 | I |
-| RF05 | Pagamento por diferentes provedores com objetos compatíveis entre si | E1 | I |
+| RF05 | Pagamento por diferentes provedores com objetos compatíveis entre si | E1 | EA |
 | RF06 | Montagem de lanches personalizados passo a passo, com validação | E2 | I |
 | RF07 | Integração com o serviço legado de rastreamento GeoTrack | E2 | I |
 | RF08 | Operação única de checkout | E2 | I |
