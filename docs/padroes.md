@@ -11,22 +11,79 @@ traz o diagrama das suas classes participantes.
 ---
  
 ## 1. Singleton
- [Não implemtando]
+**Status:** Implementado (E1)
+
 ### Problema
+O RangoJá precisa de duas coisas únicas em todo o sistema (RF03): as **configurações globais** (taxa de serviço, taxa de atendimento por telefone e raio máximo de entrega) e o **gerador de
+identificadores** dos pedidos. Se cada parte do sistema criasse o seu próprio gerador, dois
+pedidos poderiam receber o mesmo `PED-000001`. Se cada parte tivesse a sua própria
+configuração, o aplicativo poderia cobrar uma taxa de serviço e o balcão outra.
 
 ### Participantes
- 
-| Classe | Papel no padrão               | Caminho |
-|---|-------------------------------|---|
-|  |   |  |
+| Classe | Papel no padrão | Caminho |
+|---|---|---|
+| `ConfiguracaoGlobal` | Singleton | `src/br/udesc/ceavi/ppr/projeto/config/ConfiguracaoGlobal.java` |
+| `GeradorIdPedido` | Singleton | `src/br/udesc/ceavi/ppr/projeto/config/GeradorIdPedido.java` |
+| `ConfiguracaoSistema` | Interface de leitura da configuração | `src/br/udesc/ceavi/ppr/projeto/config/ConfiguracaoSistema.java` |
+| `GeradorId` | Interface do gerador | `src/br/udesc/ceavi/ppr/projeto/config/GeradorId.java` |
+| `CriadorPedido` | Cliente: recebe as duas por construtor | `src/br/udesc/ceavi/ppr/projeto/pedido/criacao/CriadorPedido.java` |
+| `DemoPedido` | Único lugar que chama `getInstance()` | `src/br/udesc/ceavi/ppr/projeto/demo/DemoPedido.java` |
  
 ### Diagrama
+```mermaid
+classDiagram
+    class ConfiguracaoSistema {
+        <<interface>>
+        +getTaxaServico() BigDecimal
+        +getTaxaAtendimentoTelefone() BigDecimal
+        +getRaioMaximoEntregaKm() int
+    }
+    class ConfiguracaoGlobal {
+        -ConfiguracaoGlobal INSTANCIA$
+        -ConfiguracaoGlobal()
+        +getInstance()$ ConfiguracaoGlobal
+    }
+    class GeradorId {
+        <<interface>>
+        +proximoId() String
+    }
+    class GeradorIdPedido {
+        -GeradorIdPedido INSTANCIA$
+        -AtomicLong contador
+        -GeradorIdPedido()
+        +getInstance()$ GeradorIdPedido
+    }
+    class CriadorPedido {
+        <<abstract>>
+        -GeradorId geradorId
+        -ConfiguracaoSistema configuracao
+    }
+    ConfiguracaoGlobal ..|> ConfiguracaoSistema
+    GeradorIdPedido ..|> GeradorId
+    CriadorPedido --> ConfiguracaoSistema : recebe pelo construtor
+    CriadorPedido --> GeradorId : recebe pelo construtor
+```
  
 ### Alternativa descartada
-
+- **Classe só com métodos `static`:** não tem como ser passada como dependência.
+- **Passar os valores "na mão" para cada classe:** espalharia a taxa e o raio por todo o código, e cada mudança exigiria alterar vários lugares.
  
 ### Riscos do Singleton e como evitamos a dependência escondida
+**Riscos**
+- **Estado global disfarçado:** qualquer classe pode chamar `getInstance()` e alterar a configuração sem que isso apareça na assinatura dela. Fica difícil saber quem mudou o quê.
+- **Dependência escondida:** uma classe que chama `getInstance()` lá dentro usa o Singleton sem
+  declarar isso no construtor. Quem lê a assinatura não vê a dependência.
+- **Testes:** não dá para substituir o Singleton por uma versão falsa, e o estado (como o contador
+  de IDs) vaza de um teste para o outro.
+- **Concorrência:** o estado mutável precisa ser seguro entre threads.
 
+**Como evitamos:**
+- As classes de negócio (`CriadorPedido` e os criadores concretos) dependem das **interfaces**
+  `ConfiguracaoSistema` e `GeradorId`, recebidas **pelo construtor** (injeção de dependência).
+  Nenhuma delas chama `getInstance()`.
+- `getInstance()` é chamado em um único ponto, na montagem da aplicação (`DemoPedido`).
+- A interface só expõe **leitura**. Os métodos de alteração existem apenas na classe concreta
+  `ConfiguracaoGlobal`, que quem recebe a interface não enxerga.
 ---
  
 ## 2. Factory Method
