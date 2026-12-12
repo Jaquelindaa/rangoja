@@ -45,6 +45,7 @@ classDiagram
         -Restaurante restaurante
         -List~ItemPedido~ itens
         -Entregador entregador
+        +getId() String
         +adicionarItem(ItemCardapio, int)
         +calcularSubtotal() BigDecimal
     }
