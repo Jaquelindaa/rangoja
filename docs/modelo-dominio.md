@@ -9,7 +9,6 @@ classDiagram
         -String nome
         -String endereco
         -List~ItemCardapio~ cardapio
-        +adicionarItem(ItemCardapio)
         +getCardapio() List~ItemCardapio~
     }
 
@@ -59,16 +58,8 @@ classDiagram
         +calcularSubtotal() BigDecimal
     }
 
-    class RestauranteRepository {
-        -Map~Long, Restaurante~ restaurantes
-        +salvar(Restaurante)
-        +buscarPorId(long) Optional~Restaurante~
-        +listar() List~Restaurante~
-    }
-
     Restaurante "1" --> "*" ItemCardapio : oferece
     ItemCardapio --> Categoria
-    RestauranteRepository "1" o-- "*" Restaurante
     Pedido "*" --> "1" Restaurante : atendido por
     Pedido "1" *-- "1..*" ItemPedido : contém
     ItemPedido "*" --> "1" ItemCardapio : refere-se a
@@ -89,10 +80,6 @@ classDiagram
   restaurante prepara e despacha o seu pedido.
 - **Entregador é 0..1**: pedidos de balcão não têm entrega (RF04).
 - **Categoria é um enum** para impedir categorias inconsistentes ("Lanche", "lanche", "LANCHES").
-- **RestauranteRepository** isola o armazenamento em memória (RF01): quem usa só enxerga
-  `salvar`, `buscarPorId` e `listar`.
-- **`adicionarItem(ItemCardapio)`** recebe o item já montado, o que facilita o Builder da E2
-  (RF06), que monta o item e apenas o entrega ao restaurante.
 - **Valores monetários em BigDecimal** (ver [README](../README.md)).
 - **`codigoRastreamento` (long)** no Entregador antecipa a integração com o GeoTrack (E2),
   que identifica entregadores por código numérico.
