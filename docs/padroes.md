@@ -62,8 +62,8 @@ a fábrica concreta escolhida entrega a família de objetos do PagFácil ou do B
 | Cliente | `ServicoPagamento` | `src/br/udesc/ceavi/ppr/projeto/pagamento/ServicoPagamento.java` |
 | Fábrica abstrata | `ProvedorPagamento` | `src/br/udesc/ceavi/ppr/projeto/pagamento/ProvedorPagamento.java` |
 | Produtos abstratos | `ProcessadorPagamento`, `ValidadorAntifraude`, `GeradorComprovante` | `src/br/udesc/ceavi/ppr/projeto/pagamento/` |
-| Fábrica concreta | `PagFacilFactory` | `src/br/udesc/ceavi/ppr/projeto/pagamento/pagFacil/PagFacilFactory.java` |
-| Produtos PagFácil | `PagFacilProcessador`, `PagFacilAntifraude`, `PagFacilGeradorComprovante` | `src/br/udesc/ceavi/ppr/projeto/pagamento/pagFacil/` |
+| Fábrica concreta | `PagFacilFactory` | `pagfacil` |
+| Produtos PagFácil | `PagFacilProcessador`, `PagFacilAntifraude`, `PagFacilGeradorComprovante` | `pagfacil` |
 | Fábrica concreta | `BancoDoValeFactory` | `src/br/udesc/ceavi/ppr/projeto/pagamento/bancodovale/BancoDoValeFactory.java` |
 | Produtos Banco do Vale | `BancoDoValeProcessador`, `BancoDoValeAntifraude`, `BancoDoValeGeradorComprovante` | `src/br/udesc/ceavi/ppr/projeto/pagamento/bancodovale/` |
 | Contrato do pedido | `Pagavel` | `src/br/udesc/ceavi/ppr/projeto/pagamento/Pagavel.java` |

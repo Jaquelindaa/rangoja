@@ -6,7 +6,7 @@ import br.udesc.ceavi.ppr.projeto.pagamento.ResultadoPagamento;
 import br.udesc.ceavi.ppr.projeto.pagamento.ResumoPagamento;
 import br.udesc.ceavi.ppr.projeto.pagamento.ServicoPagamento;
 import br.udesc.ceavi.ppr.projeto.pagamento.bancodovale.BancoDoValeFactory;
-import br.udesc.ceavi.ppr.projeto.pagamento.pagFacil.PagFacilFactory;
+import br.udesc.ceavi.ppr.projeto.pagamento.pagfacil.PagFacilFactory;
 
 import java.math.BigDecimal;
 import java.util.List;

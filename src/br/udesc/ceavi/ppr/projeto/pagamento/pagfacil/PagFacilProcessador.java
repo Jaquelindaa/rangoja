@@ -1,4 +1,4 @@
-package br.udesc.ceavi.ppr.projeto.pagamento.pagFacil;
+package br.udesc.ceavi.ppr.projeto.pagamento.pagfacil;
 
 import br.udesc.ceavi.ppr.projeto.pagamento.Pagavel;
 import br.udesc.ceavi.ppr.projeto.pagamento.ProcessadorPagamento;
