@@ -37,7 +37,7 @@ java -cp out br.udesc.ceavi.ppr.projeto.Main
 
 | Requisito | Descrição | Entrega | Status |
 |---|---|---|---|
-| RF01 | Cadastro de restaurantes e itens de cardápio | E1 | I |
+| RF01 | Cadastro de restaurantes e itens de cardápio | E1 | EA |
 | RF02 | Criação de pedidos com um ou mais itens e cálculo do subtotal | E1 | I |
 | RF03 | Configurações globais e geração de identificadores únicos de pedido | E1 | I |
 | RF04 | Criação de pedidos conforme o canal de venda (aplicativo, balcão, telefone) | E1 | I |
