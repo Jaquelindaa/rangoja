@@ -9,17 +9,17 @@ classDiagram
         -String nome
         -String endereco
         -List~ItemCardapio~ cardapio
-        +getCardapio() List~ItemCardapio~
         +adicionarItem(ItemCardapio)
-        
+        +getCardapio() List~ItemCardapio~
     }
 
     class ItemCardapio {
-        -String nome
-        -String descricao
-        -BigDecimal preco
-        -Categoria categoria
-        -int minutosPreparo
+        <<record>>
+        nome
+        descricao
+        preco
+        categoria
+        minutosPreparo
     }
 
     class Categoria {
@@ -43,47 +43,54 @@ classDiagram
         -long codigoRastreamento
     }
 
-    class Pedido {
-        -String id
-        -Cliente cliente
-        -Restaurante restaurante
-        -List~ItemPedido~ itens
-        -Entregador entregador
-        +getId() String
-        +adicionarItem(ItemCardapio, int)
-        +calcularSubtotal() BigDecimal
+    class RestauranteRepository {
+        +salvar(Restaurante)
+        +buscarPorId(long) Optional~Restaurante~
+        +listar() List~Restaurante~
     }
 
+    class Pedido {
+        <<abstract>>
+        -String id
+        -BigDecimal taxaServico
+        +adicionarItem(ItemCardapio, int)
+        +calcularSubtotal() BigDecimal
+        +calcularTotal() BigDecimal
+    }
+
+    class PedidoAplicativo
+    class PedidoBalcao
+    class PedidoTelefone
     class ItemPedido {
-        -ItemCardapio item
         -int quantidade
         -BigDecimal precoUnitario
         +calcularSubtotal() BigDecimal
     }
 
-    Restaurante "1" --> "*" ItemCardapio : oferece
+    Restaurante "1" --> "*" ItemCardapio: oferece
     ItemCardapio --> Categoria
-    Pedido "*" --> "1" Restaurante : atendido por
+    RestauranteRepository "1" o-- "*" Restaurante
+    Pedido "*" --> "1" Restaurante: atendido por
     Pedido "1" *-- "1..*" ItemPedido : contém
-    ItemPedido "*" --> "1" ItemCardapio : refere-se a
-    Pedido "*" --> "1" Cliente : feito por
-    Pedido "*" --> "0..1" Entregador : entregue por
-
+    ItemPedido "*" --> "1" ItemCardapio: refere-se a
+    PedidoAplicativo --|> Pedido
+    PedidoBalcao --|> Pedido
+    PedidoTelefone --|> Pedido
+    Pedido "*" --> "1" Cliente: feito por
+    Pedido "*" --> "0..1" Entregador: entregue por
+    
     note for Cliente "Previsto para E2/E3"
     note for Entregador "Previsto para E2/E3 (GeoTrack)"
 ```
 
 ## Decisões de modelagem
 
-- **ItemPedido** existe porque a quantidade não pertence nem ao pedido nem ao item do
-  cardápio, e sim à ligação entre os dois. Ele também guarda o `precoUnitario` no momento
-  da compra, para que uma mudança de preço no cardápio não altere pedidos já feitos.
-- **Composição (`*--`) entre Pedido e ItemPedido**: um ItemPedido não existe sem o seu pedido.
-- **Um pedido pertence a um único restaurante**, como nos aplicativos reais: cada
-  restaurante prepara e despacha o seu pedido.
-- **Entregador é 0..1**: pedidos de balcão não têm entrega (RF04).
+- **ItemPedido** guarda a quantidade e o `precoUnitario` no momento da compra, para que uma mudança
+  de preço no cardápio não altere pedidos já feitos.
+- **Composição (`*--`) entre Pedido e ItemPedido:** um ItemPedido não existe sem o seu pedido.
+- **Um pedido pertence a um único restaurante** e só aceita itens do cardápio dele.
+- **Pedido é abstrato** e tem uma subclasse por canal de venda (RF04): o balcão não tem entrega e o
+  telefone cobra taxa de atendimento.
 - **Categoria é um enum** para impedir categorias inconsistentes ("Lanche", "lanche", "LANCHES").
-- **Valores monetários em BigDecimal** (ver [README](../README.md)).
-- **`codigoRastreamento` (long)** no Entregador antecipa a integração com o GeoTrack (E2),
-  que identifica entregadores por código numérico.
- 
+- **Cliente e Entregador** (E2 e notificações na E3).
+- **Valores monetários em BigDecimal**, com duas casas e arredondamento `HALF_UP` (ver [README](../README.md)).

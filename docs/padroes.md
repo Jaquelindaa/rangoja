@@ -7,9 +7,7 @@ participantes, o diagrama e a alternativa descartada.
 O diagrama de classes do domínio está em [modelo-dominio.md](modelo-dominio.md) e é 
 atualizado a cada entrega, conforme os padrões são aplicados. Nesta página, cada padrão
 traz o diagrama das suas classes participantes.
- 
 ---
- 
 ## 1. Singleton
 **Status:** Implementado (E1)
 
@@ -85,22 +83,66 @@ classDiagram
 - A interface só expõe **leitura**. Os métodos de alteração existem apenas na classe concreta
   `ConfiguracaoGlobal`, que quem recebe a interface não enxerga.
 ---
- 
 ## 2. Factory Method
-[Não implemtando]
+**Status:** Implementado (E1)
  
 ### Problema
- 
-### Participantes
- 
-| Classe | Caminho | 
-|---|---|
-| | | 
+O pedido nasce de forma diferente conforme o canal de venda (RF04): o pedido de **balcão não tem
+entrega**, o de **telefone cobra taxa de atendimento** e o de **aplicativo** segue a regra padrão.
+Se amanhã surgir o canal WhatsApp, o sistema não deveria precisar mudar o código dos canais que já
+funcionam.
 
- 
+### Participantes
+
+| Papel | Classe | Caminho |
+|---|---|---|
+| Creator | `CriadorPedido` | `src/br/udesc/ceavi/ppr/projeto/pedido/criacao/CriadorPedido.java` |
+| ConcreteCreator | `CriadorPedidoAplicativo`, `CriadorPedidoBalcao`, `CriadorPedidoTelefone` | `src/br/udesc/ceavi/ppr/projeto/pedido/criacao/` |
+| Product | `Pedido` (abstrata) | `src/br/udesc/ceavi/ppr/projeto/pedido/Pedido.java` |
+| ConcreteProduct | `PedidoAplicativo`, `PedidoBalcao`, `PedidoTelefone` | `src/br/udesc/ceavi/ppr/projeto/pedido/` |
+
 ### Diagrama
- 
+
+```mermaid
+classDiagram
+    class CriadorPedido {
+        <<abstract>>
+        +criarPedido(Restaurante) Pedido
+        #instanciarPedido(String, Restaurante)* Pedido
+    }
+    class CriadorPedidoAplicativo
+    class CriadorPedidoBalcao
+    class CriadorPedidoTelefone
+    class Pedido {
+        <<abstract>>
+        +getCanal()* String
+        +permiteEntrega()* boolean
+        +calcularTaxaAtendimento() BigDecimal
+        +calcularSubtotal() BigDecimal
+        +calcularTotal() BigDecimal
+    }
+    class PedidoAplicativo
+    class PedidoBalcao
+    class PedidoTelefone
+    CriadorPedidoAplicativo --|> CriadorPedido
+    CriadorPedidoBalcao --|> CriadorPedido
+    CriadorPedidoTelefone --|> CriadorPedido
+    PedidoAplicativo --|> Pedido
+    PedidoBalcao --|> Pedido
+    PedidoTelefone --|> Pedido
+    CriadorPedido ..> Pedido : cria
+    CriadorPedidoAplicativo ..> PedidoAplicativo : instancia
+    CriadorPedidoBalcao ..> PedidoBalcao : instancia
+    CriadorPedidoTelefone ..> PedidoTelefone : instancia
+```
+
 ### Alternativa descartada
+
+Um único método de criação com `if/else` ou `switch` sobre o canal (por exemplo, um enum
+`CanalVenda`). Para incluir o WhatsApp seria preciso **alterar** essa classe, que já funciona, e
+todas as regras de todos os canais ficariam misturadas num lugar só. Com o Factory Method, um novo
+canal é uma nova subclasse de `Pedido` e uma nova de `CriadorPedido`, **sem mexer nas existentes**
+(princípio Aberto/Fechado).
 
 ---
  
