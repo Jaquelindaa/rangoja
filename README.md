@@ -37,11 +37,11 @@ java -cp out br.udesc.ceavi.ppr.projeto.Main
 
 | Requisito | Descrição | Entrega | Status |
 |---|---|---|---|
-| RF01 | Cadastro de restaurantes e itens de cardápio | E1 | EA |
-| RF02 | Criação de pedidos com um ou mais itens e cálculo do subtotal | E1 | I |
-| RF03 | Configurações globais e geração de identificadores únicos de pedido | E1 | I |
-| RF04 | Criação de pedidos conforme o canal de venda (aplicativo, balcão, telefone) | E1 | I |
-| RF05 | Pagamento por diferentes provedores com objetos compatíveis entre si | E1 | EA |
+| RF01 | Cadastro de restaurantes e itens de cardápio | E1 | C |
+| RF02 | Criação de pedidos com um ou mais itens e cálculo do subtotal | E1 | C |
+| RF03 | Configurações globais e geração de identificadores únicos de pedido | E1 | C |
+| RF04 | Criação de pedidos conforme o canal de venda (aplicativo, balcão, telefone) | E1 | C |
+| RF05 | Pagamento por diferentes provedores com objetos compatíveis entre si | E1 | C |
 | RF06 | Montagem de lanches personalizados passo a passo, com validação | E2 | I |
 | RF07 | Integração com o serviço legado de rastreamento GeoTrack | E2 | I |
 | RF08 | Operação única de checkout | E2 | I |
@@ -80,6 +80,9 @@ Detalhes de cada padrão (problema, participantes, diagrama e alternativa descar
 
 Todos os valores monetários usam `BigDecimal`. O tipo `double` não consegue guardar exatamente valores como 0,10. Em cálculos de preço, frete e desconto, esses erros se acumulam e geram centavos a mais ou a menos. Com `BigDecimal`, o arredondamento é explícito, ou seja, é realizado com precisão.
 
+### Limitação (E1)
+O pagamento usa `calcularSubtotal()` do pedido, e não o total com taxas.
+
 ## Estrutura do repositório
 
 ```
@@ -90,7 +93,15 @@ rangoja/
 │   └── modelo-dominio.md   # diagrama de classes
 └── src/
     └── br/udesc/ceavi/ppr/projeto/
-        ├── Main.java       # demonstração
+        ├── Main.java
+        ├── cardapio/       # restaurantes e itens (RF01)
+        ├── config/         # Singleton: configuração e gerador de IDs (RF03)
+        ├── pedido/         # pedido e itens (RF02)
+        │   └── criacao/    # Factory Method por canal de venda (RF04)
+        ├── pagamento/      # Abstract Factory dos provedores (RF05)
+        │   ├── pagfacil/
+        │   └── bancodovale/
+        ├── demo/           # roteiros de demonstração chamados pelo Main
         └── legado/         # código legado fornecido
 ```
 
@@ -105,7 +116,5 @@ rangoja/
 
 ## Declaração de uso de IA
 
-Utilizamos o assistente Claude (Anthropic) como **apoio de orientação**: configuração do
-ambiente (IntelliJ, Git e GitHub), padronização de commits, estruturação da documentação e
-revisão conceitual de modelagem e padrões de projeto. A IA foi usada para explicar
-conceitos e revisar decisões; **o código-fonte foi escrito pelas integrantes do grupo**.
+Utilizamos o Claude (Anthropic) como apoio: orientação de configuração (IntelliJ, Git e GitHub),
+padronização de commits e documentação, revisão de modelagem, e **revisão e apoio na criação (dúvidas) de código-base dos pacotes `config`, `pedido` e `pedido.criacao` e da `DemoPedido`**
